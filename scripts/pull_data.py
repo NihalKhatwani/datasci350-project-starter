@@ -33,10 +33,10 @@ INDICATOR = "SP.DYN.LE00.IN"
 
 # The countries you want, as ISO three-letter codes, joined by ";".
 # BRA is Brazil, IND is India, NGA is Nigeria, USA is the United States.
-COUNTRIES = "BRA;IND;NGA;USA"
+COUNTRIES = "USA;CAN;MEX"
 
 # The years to cover, written as "first:last".
-YEARS = "2000:2023"
+YEARS = "2000:2022"
 
 # A short, readable name for the output files. If you change it, change
 # the file name in report.qmd as well.
