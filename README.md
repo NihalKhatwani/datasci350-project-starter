@@ -14,6 +14,8 @@ structure.
 |------|--------------|
 | `scripts/pull_data.py` | Calls the World Bank API once and saves the response to `data/raw/` |
 | `data/raw/` | The saved data snapshot. Committed to the repository on purpose |
+| `scripts/process_data.py` | Uses DuckDB to check the snapshot and join it into one country-year panel |
+| `data/processed/panel.csv` | The panel the report reads, rebuilt from `data/raw/` on every `docker run` |
 | `report.qmd` | The Quarto report, with headings that match the grading rubric |
 | `requirements.txt` | The Python packages, pinned to exact versions |
 | `Dockerfile` | The recipe that builds the container |
