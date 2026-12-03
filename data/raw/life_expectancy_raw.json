@@ -3,9 +3,9 @@
     "page": 1,
     "pages": 1,
     "per_page": 20000,
-    "total": 96,
+    "total": 69,
     "sourceid": "2",
-    "lastupdated": "2026-07-13"
+    "lastupdated": "2026-11-11"
   },
   [
     {
@@ -14,28 +14,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
-      "date": "2023",
-      "value": 75.848,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "BR",
-        "value": "Brazil"
-      },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2022",
-      "value": 74.872,
+      "value": 81.0948780487805,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -46,12 +30,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2021",
-      "value": 73.038,
+      "value": 81.4514634146342,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -62,12 +46,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2020",
-      "value": 74.506,
+      "value": 81.53,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -78,12 +62,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2019",
-      "value": 75.809,
+      "value": 82.1585365853659,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -94,12 +78,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2018",
-      "value": 75.633,
+      "value": 81.8036585365854,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -110,12 +94,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2017",
-      "value": 75.383,
+      "value": 81.8078048780488,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -126,12 +110,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2016",
-      "value": 75.081,
+      "value": 81.94,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -142,12 +126,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2015",
-      "value": 75.106,
+      "value": 81.8258536585366,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -158,12 +142,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2014",
-      "value": 74.823,
+      "value": 81.7843902439025,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -174,12 +158,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2013",
-      "value": 74.609,
+      "value": 81.7448780487805,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -190,12 +174,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2012",
-      "value": 74.335,
+      "value": 81.6636585365854,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -206,12 +190,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2011",
-      "value": 74.047,
+      "value": 81.4826829268293,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -222,12 +206,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2010",
-      "value": 73.779,
+      "value": 81.3221951219512,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -238,12 +222,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2009",
-      "value": 73.457,
+      "value": 81.0660975609756,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -254,12 +238,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2008",
-      "value": 73.111,
+      "value": 80.7246341463415,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -270,12 +254,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2007",
-      "value": 72.73,
+      "value": 80.5436585365854,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -286,12 +270,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2006",
-      "value": 72.296,
+      "value": 80.5436585365854,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -302,12 +286,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2005",
-      "value": 71.832,
+      "value": 80.1126829268293,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -318,12 +302,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2004",
-      "value": 71.361,
+      "value": 79.9921951219512,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -334,12 +318,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2003",
-      "value": 70.884,
+      "value": 79.7151219512195,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -350,12 +334,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2002",
-      "value": 70.396,
+      "value": 79.5307317073171,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -366,12 +350,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2001",
-      "value": 69.98,
+      "value": 79.3980487804878,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -382,12 +366,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "BR",
-        "value": "Brazil"
+        "id": "CA",
+        "value": "Canada"
       },
-      "countryiso3code": "BRA",
+      "countryiso3code": "CAN",
       "date": "2000",
-      "value": 69.584,
+      "value": 79.1668292682927,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -398,28 +382,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
-      "date": "2023",
-      "value": 72.003,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "IN",
-        "value": "India"
-      },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2022",
-      "value": 71.698,
+      "value": 73.973,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -430,12 +398,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2021",
-      "value": 67.282,
+      "value": 69.75,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -446,12 +414,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2020",
-      "value": 70.156,
+      "value": 70.449,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -462,12 +430,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2019",
-      "value": 70.746,
+      "value": 74.53,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -478,12 +446,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2018",
-      "value": 70.415,
+      "value": 74.301,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -494,12 +462,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2017",
-      "value": 70.068,
+      "value": 74.261,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -510,12 +478,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2016",
-      "value": 69.709,
+      "value": 74.376,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -526,12 +494,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2015",
-      "value": 69.326,
+      "value": 74.431,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -542,12 +510,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2014",
-      "value": 68.932,
+      "value": 74.404,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -558,12 +526,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2013",
-      "value": 68.499,
+      "value": 74.289,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -574,12 +542,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2012",
-      "value": 68.076,
+      "value": 74.128,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -590,12 +558,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2011",
-      "value": 67.623,
+      "value": 73.921,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -606,12 +574,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2010",
-      "value": 67.162,
+      "value": 73.718,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -622,12 +590,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2009",
-      "value": 66.7,
+      "value": 73.628,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -638,12 +606,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2008",
-      "value": 66.247,
+      "value": 73.695,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -654,12 +622,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2007",
-      "value": 65.803,
+      "value": 73.796,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -670,12 +638,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2006",
-      "value": 65.373,
+      "value": 73.746,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -686,12 +654,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2005",
-      "value": 64.939,
+      "value": 73.627,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -702,12 +670,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2004",
-      "value": 64.484,
+      "value": 73.432,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -718,12 +686,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2003",
-      "value": 64.086,
+      "value": 73.308,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -734,12 +702,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2002",
-      "value": 63.649,
+      "value": 73.106,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -750,12 +718,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2001",
-      "value": 63.158,
+      "value": 72.912,
       "unit": "",
       "obs_status": "",
       "decimal": 0
@@ -766,412 +734,12 @@
         "value": "Life expectancy at birth, total (years)"
       },
       "country": {
-        "id": "IN",
-        "value": "India"
+        "id": "MX",
+        "value": "Mexico"
       },
-      "countryiso3code": "IND",
+      "countryiso3code": "MEX",
       "date": "2000",
-      "value": 62.749,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2023",
-      "value": 54.462,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2022",
-      "value": 54.079,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2021",
-      "value": 53.455,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2020",
-      "value": 53.072,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2019",
-      "value": 53.009,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2018",
-      "value": 52.669,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2017",
-      "value": 52.397,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2016",
-      "value": 52.189,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2015",
-      "value": 51.939,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2014",
-      "value": 51.94,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2013",
-      "value": 51.827,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2012",
-      "value": 51.688,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2011",
-      "value": 51.49,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2010",
-      "value": 51.315,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2009",
-      "value": 51.08,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2008",
-      "value": 50.748,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2007",
-      "value": 50.381,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2006",
-      "value": 49.876,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2005",
-      "value": 49.538,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2004",
-      "value": 49.148,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2003",
-      "value": 48.618,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2002",
-      "value": 48.02,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2001",
-      "value": 47.549,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "NG",
-        "value": "Nigeria"
-      },
-      "countryiso3code": "NGA",
-      "date": "2000",
-      "value": 47.143,
-      "unit": "",
-      "obs_status": "",
-      "decimal": 0
-    },
-    {
-      "indicator": {
-        "id": "SP.DYN.LE00.IN",
-        "value": "Life expectancy at birth, total (years)"
-      },
-      "country": {
-        "id": "US",
-        "value": "United States"
-      },
-      "countryiso3code": "USA",
-      "date": "2023",
-      "value": 78.3853658536585,
+      "value": 72.562,
       "unit": "",
       "obs_status": "",
       "decimal": 0
