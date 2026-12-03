@@ -1,10 +1,12 @@
 ---
-title: "Your project title goes here"
+title: "Health Spending and Life Expectancy in North America"
 subtitle: "DATASCI 350: Data Science Computing"
 author:
-  - "First group member"
-  - "Second group member"
-  - "Third group member"
+  - "Ann Sun"
+  - "Stanley Yoo"
+  - "Grace Chen"
+  - "Ashley Yu"
+  - "Nihal Khatwani"
 date: today
 lang: en-GB
 format:
@@ -32,12 +34,22 @@ Aim for 1,500 to 2,500 words, not counting code.
 
 # Research question
 
-State your research question in the first paragraph. Say what you want to
-find out, for which countries, and over which years.
+Does higher healthcare expenditure correspond to higher life expectancy
+across the United States, Mexico and Canada from 2000 to 2023?
 
-Then give the reader two or three sentences on why the question is worth
-asking, and one sentence on what you found. A reader who stops here
-should still know what the report says.
+The three countries share a continent and a trade area, but they spend
+very different amounts on health. The United States spends more per
+person than almost any country in the world, Canada spends about half as
+much through a public system, and Mexico spends a small fraction of
+either. If spending bought longer lives in a simple way, the ranking of
+life expectancy would follow the ranking of spending. Comparing these
+three neighbours is a direct test of that idea.
+
+In short, it does not follow it: the United States spends roughly twice
+as much per person as Canada yet lives about three years less, and the
+link between spending and life expectancy within each country weakens
+once the shared upward trend and the pandemic years are taken into
+account.
 
 # Data
 
@@ -252,6 +264,12 @@ Every group member must be able to explain any part of this submission.
 
 Say who did what. One or two sentences per person is enough.
 
-- First group member: wrote the pull script, cleaned the data.
-- Second group member: built the figures, wrote the results section.
-- Third group member: set up the container, edited the final report.
+- Ann Sun: (to be filled in)
+- Stanley Yoo: wrote the scripts that pull life expectancy and health
+  expenditure from the World Bank API and saved the snapshot in
+  `data/raw/`.
+- Grace Chen: (to be filled in)
+- Ashley Yu: (to be filled in)
+- Nihal Khatwani: wrote the DuckDB processing script that checks and
+  joins the snapshot into the analysis panel, and the SQL queries behind
+  the summary tables.
