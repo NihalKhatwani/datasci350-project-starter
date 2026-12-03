@@ -99,7 +99,10 @@ COPY . /project
 # 7. Default command
 # ---------------------------------------------------------------------
 # CMD is what runs when someone types "docker run" without extra
-# arguments. Here it renders your report and then copies the result into
+# arguments. First it rebuilds data/processed/panel.csv from the saved
+# snapshot in data/raw/ with DuckDB, so the report always reads a panel
+# made from the committed data. No API call happens here.
+# Then it renders your report and copies the result into
 # /project/output, which the README mounts to a folder on your own
 # computer so that you can open the report.
 #
@@ -109,4 +112,4 @@ COPY . /project
 #
 # QUARTO_PYTHON points Quarto at the virtual environment's Python.
 ENV QUARTO_PYTHON=/opt/venv/bin/python
-CMD ["bash", "-c", "quarto render report.qmd && mkdir -p output && cp -a report.html output/ && echo 'Rendered report is in output/report.html'"]
+CMD ["bash", "-c", "python scripts/process_data.py && quarto render report.qmd && mkdir -p output && cp -a report.html output/ && echo 'Rendered report is in output/report.html'"]

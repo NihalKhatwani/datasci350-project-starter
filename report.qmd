@@ -51,15 +51,121 @@ Say how the data reached this report. The script in `scripts/pull_data.py`
 called the API once and saved the response to `data/raw/`. This report
 reads that saved copy. It never calls the API itself.
 
+The script `scripts/process_data.py` then uses DuckDB to stack the three
+saved indicator files, check them, and pivot them into one panel with a
+row per country and year. It stops with an error if a country-year is
+duplicated or missing, so the panel the report reads is complete by
+construction. The chunk below confirms the coverage.
+
+```{python}
+# | label: tbl-coverage
+# | tbl-cap: "Coverage of the analysis panel by country."
+
+import duckdb
+
+# Register the processed panel as a view, so every query below can say
+# FROM panel instead of repeating the file path.
+duckdb.sql("CREATE OR REPLACE VIEW panel AS SELECT * FROM 'data/processed/panel.csv'")
+
+duckdb.sql(
+    """
+    SELECT
+        country,
+        min(year)                             AS first_year,
+        max(year)                             AS last_year,
+        count(*)                              AS country_years,
+        count(*) - count(life_expectancy)     AS missing_life_expectancy,
+        count(*) - count(health_spend_per_capita_usd) AS missing_spend
+    FROM panel
+    GROUP BY country
+    ORDER BY country
+    """
+).df()
+```
+
 # Methods
 
-Explain what you did with the data, in plain language, before the code
-shows how you did it.
+All of the analysis is descriptive and runs as SQL over the panel. We
+compare the three countries in three ways: their average spending and
+life expectancy over the whole period, the correlation between spending
+and life expectancy within each country, and how both measures moved
+before and during the COVID-19 pandemic.
 
-The rubric does not reward complicated statistics. A careful set of
-descriptive statistics, correctly interpreted, scores better than an
-advanced method used incorrectly. Choose the method that fits your
-question.
+```{python}
+# | label: tbl-country-summary
+# | tbl-cap: "Health spending and life expectancy by country, 2000 to 2022. Spending is current US dollars per person."
+
+duckdb.sql(
+    """
+    SELECT
+        country,
+        round(avg(health_spend_per_capita_usd))  AS mean_spend_usd,
+        round(avg(health_spend_pct_gdp), 1)      AS mean_spend_pct_gdp,
+        round(avg(life_expectancy), 1)           AS mean_life_expectancy,
+        -- FILTER picks a single year out of each country's group.
+        round(max(spend_index_2000) FILTER (WHERE year = 2022))
+                                                 AS spend_index_2022,
+        round(max(life_expectancy_change_since_2000) FILTER (WHERE year = 2019), 2)
+                                                 AS life_exp_gain_2000_2019,
+        round(max(life_expectancy_change_since_2000) FILTER (WHERE year = 2022), 2)
+                                                 AS life_exp_gain_2000_2022
+    FROM panel
+    GROUP BY country
+    ORDER BY mean_spend_usd DESC
+    """
+).df()
+```
+
+Correlations between two series that both rise over time are high almost
+by default, because both simply follow the calendar. So for each country
+we compute the correlation twice: once on the levels, and once on the
+year-on-year changes, which removes the shared upward trend. We also
+repeat both without the pandemic years, which pull life expectancy down
+while spending keeps rising.
+
+```{python}
+# | label: tbl-correlations
+# | tbl-cap: "Pearson correlation between health spending per person and life expectancy."
+
+duckdb.sql(
+    """
+    SELECT
+        country,
+        round(corr(health_spend_per_capita_usd, life_expectancy), 2)
+            AS r_levels_2000_2022,
+        round(corr(health_spend_per_capita_usd, life_expectancy)
+              FILTER (WHERE year <= 2019), 2)
+            AS r_levels_2000_2019,
+        round(corr(spend_yoy_pct_change, life_expectancy_yoy_change), 2)
+            AS r_changes_2001_2022,
+        round(corr(spend_yoy_pct_change, life_expectancy_yoy_change)
+              FILTER (WHERE year <= 2019), 2)
+            AS r_changes_2001_2019
+    FROM panel
+    GROUP BY country
+    ORDER BY country
+    """
+).df()
+```
+
+```{python}
+# | label: tbl-periods
+# | tbl-cap: "Average yearly change before and during the pandemic."
+
+duckdb.sql(
+    """
+    SELECT
+        country,
+        CASE WHEN year <= 2019 THEN '2001-2019' ELSE '2020-2022' END AS period,
+        round(avg(spend_yoy_pct_change), 1)      AS spend_growth_pct_per_year,
+        round(avg(life_expectancy_yoy_change), 2) AS life_exp_change_years_per_year
+    FROM panel
+    WHERE year > 2000  -- 2000 has no previous year to compare with
+    GROUP BY ALL
+    ORDER BY country, period
+    """
+).df()
+```
 
 # Results
 
