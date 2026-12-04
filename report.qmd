@@ -181,6 +181,63 @@ duckdb.sql(
 
 # Results
 
+
+```{python}
+# | label: tbl-us-periods
+# | tbl-cap: "United States: spending growth and life expectancy change by period."
+
+duckdb.sql(
+    """
+    SELECT
+        CASE WHEN year <= 2007 THEN '2001-2007'
+             WHEN year <= 2013 THEN '2008-2013'
+             WHEN year <= 2019 THEN '2014-2019'
+             ELSE '2020-2022' END AS period,
+        ROUND(AVG(spend_yoy_pct_change), 1) AS spend_growth_pct_per_year,
+        ROUND(SUM(life_expectancy_yoy_change), 2) AS life_exp_change_years_per_year
+    FROM panel
+    WHERE country = 'United States' AND year > 2000
+    GROUP BY period
+    ORDER BY period
+    """
+).df()
+```
+
+```{python}
+# | label: tbl-us-spend
+# | tbl-cap: "United States: health spending per person, 2000 to 2022"
+
+import matplotlib.pyplot as plt
+
+us = duckdb.sql("""
+    SELECT year, health_spend_per_capita_usd, life_expectancy
+    FROM panel
+    WHERE country = 'United States'
+    ORDER BY year
+"""
+).df()
+
+fix, ax = plt.subplots(figsize=(7, 3.5))
+ax.plot(us["year"], us["health_spend_per_capita_usd"])
+plt.xlabel("Year")
+plt.ylabel("US dollars per person")
+plt.show()
+```
+
+```{python}
+# | label: tbl-us-lfe
+# | tbl-cap: "United States: life expectancy at birth, 2000 to 2022."
+
+fig, ax = plt.subplots(figsize=(7, 3.5))
+ax.plot(us["year"], us["life_expectancy"])
+plt.xlabel("Year")
+plt.ylabel("Life expectancy (years)")
+plt.show()
+```
+
+
+
+
 ::: {.callout-warning}
 ## Demo chunk: delete this section and replace it with your own work
 
