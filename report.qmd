@@ -170,7 +170,7 @@ duckdb.sql(
         country,
         CASE WHEN year <= 2019 THEN '2001-2019' ELSE '2020-2022' END AS period,
         round(avg(spend_yoy_pct_change), 1)      AS spend_growth_pct_per_year,
-        round(avg(life_expectancy_yoy_change), 2) AS life_exp_change_years_per_year
+        round(avg(life_expectancy_yoy_change), 2) AS life_exp_change_years
     FROM panel
     WHERE year > 2000  -- 2000 has no previous year to compare with
     GROUP BY ALL
@@ -182,8 +182,9 @@ duckdb.sql(
 # Results
 
 ## The United States
+
 ```{python}
-# | label: fig-us-periods
+# | label: tbl-us-periods
 # | tbl-cap: "United States: spending growth and life expectancy change by period."
 
 duckdb.sql(
@@ -203,16 +204,16 @@ duckdb.sql(
 ).df()
 ```
 
-The period breakdown shows that healthcare spending in the United States grew in every period, by 2.7 o 6.7 percent a year,
+The period breakdown shows that healthcare spending in the United States grew in every period, by 2.7 to 6.7 percent a year,
 while gains in life expectancy shrank over time. Life expectancy rose 1.35 years in 2001-2007 and 0.75 years in 2008-2013,
-but only 0.05 years in 2014-2019, even though spending still grew 3.8 percent a year. During the pandemic country_years, 2020-2022,
+but only 0.05 years in 2014-2019, even though spending still grew 3.8 percent a year. During the pandemic years, 2020-2022,
 life expectancy fell 1.35 years while spending grew faster than in any period since 2007. This suggests that continued increases
 in spending did not bring continued gains in life expectancy.
 
 
 ```{python}
 # | label: fig-us-spend
-# | tbl-cap: "United States: health spending per person, 2000 to 2022"
+# | fig-cap: "United States: health spending per person, 2000 to 2022."
 
 import matplotlib.pyplot as plt
 
@@ -226,6 +227,7 @@ us = duckdb.sql("""
 
 fig, ax = plt.subplots(figsize=(7, 3.5))
 ax.plot(us["year"], us["health_spend_per_capita_usd"])
+ax.set_title("Healthcare Spending per Person in the United States")
 plt.xlabel("Year")
 plt.ylabel("US dollars per person")
 plt.show()
@@ -237,10 +239,11 @@ by about 10 percent.
 
 ```{python}
 # | label: fig-us-life
-# | tbl-cap: "United States: life expectancy at birth, 2000 to 2022."
+# | fig-cap: "United States: life expectancy at birth, 2000 to 2022."
 
 fig, ax = plt.subplots(figsize=(7, 3.5))
 ax.plot(us["year"], us["life_expectancy"])
+ax.set_title("Life Expectancy in the United States")
 plt.xlabel("Year")
 plt.ylabel("Life expectancy (years)")
 plt.show()
@@ -267,8 +270,8 @@ Mexico, its life expectancy stopped improving after 2014, which suggests
 that factors beyond healthcare expenditure play a substantial role.
 
 
-## Summary of US's Findings
-Overall, healthcare spending in the United States nearly tripled between 2020 and 2022,
+## Summary of the United States' Findings
+Overall, healthcare spending in the United States nearly tripled between 2000 and 2022,
 while life expectancy rose by less than one year. Gains in life expectancy slowed over time
 and stopped after 2014, even as spending kept growing. The strong correlation before the pandemic
 mostly reflects both measures rising over time, and it weakens sharply once the pandemic years are 
@@ -278,6 +281,7 @@ in life expectancy.
 
 
 ## Canada
+```{python}
 # | label: tbl-canada-periods
 # | tbl-cap: "Canada: spending growth and life expectancy change by period."
 
@@ -296,6 +300,7 @@ duckdb.sql(
     ORDER BY period
     """
 ).df()
+```
 
 
 ```{python}
@@ -393,7 +398,7 @@ expenditure is only one of several factors influencing population health.
 ## Summary of Canada's Findings
 
 Overall, Canada's healthcare spending increased substantially between 
-2020 and 2022, while life expectancy improved at a much slower rate. 
+2000 and 2022, while life expectancy improved at a much slower rate. 
 Although the two variables have a strong positive correlation over the 
 long term, the relationship becomes much weaker when examining annual 
 changes. The pandemic period further demonstrates that increased 
@@ -490,7 +495,9 @@ Say who did what. One or two sentences per person is enough.
   expenditure from the World Bank API and saved the snapshot in
   `data/raw/`.
 - Grace Chen: (to be filled in)
-- Ashley Yu: (to be filled in)
+- Ashley Yu: wrote the United States analysis, including the SQL query for
+the period table, the spending and life expectancy figures, and the interpretation,
+correlation discussion and summary of the US.
 - Nihal Khatwani: wrote the DuckDB processing script that checks and
   joins the snapshot into the analysis panel, and the SQL queries behind
   the summary tables.
