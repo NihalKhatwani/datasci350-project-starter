@@ -180,10 +180,26 @@ duckdb.sql(
 ```
 
 # Results
-
-
+## United States: Relationship Between Healthcare Spending and Life Expectancy
+Over the full 2000 to 2022 period, the relationship between healthcare
+spending and life expectancy in the United States is weak, with a
+correlation of 0.24, compared with 0.87 for Canada. Excluding the pandemic
+years raises the correlation to 0.92. This difference reflects the
+influence of 2020 and 2021, when life expectancy fell sharply while
+spending grew faster than in any other year. Year-on-year changes show a
+similar pattern. Across the full period, the correlation between spending
+growth and changes in life expectancy is -0.39, indicating that the years
+with the fastest spending growth were often years in which life
+expectancy declined. Before the pandemic, this correlation was 0.23. The
+high correlation in levels before 2020 therefore reflects both measures
+rising over time rather than spending producing gains in life expectancy.
+Although the United States spends far more per person than Canada or
+Mexico, its life expectancy stopped improving after 2014, which suggests
+that factors beyond healthcare expenditure play a substantial role.
+ 
+## The United States
 ```{python}
-# | label: tbl-us-periods
+# | label: fig-us-periods
 # | tbl-cap: "United States: spending growth and life expectancy change by period."
 
 duckdb.sql(
@@ -202,11 +218,16 @@ duckdb.sql(
     """
 ).df()
 ```
-@tbl-us-periods splits the United States series into four periods. While spending rose across the board, g
+
+The period breakdwon shows that healthcare spending in the United States grew in every period, by 2,7 o 6.7 percent a year,
+while gains in life expectancy shrank over time. Life expectancy rose 1.35 years in 2001-2007 and 0.75 years in 2008-2013,
+but only 0.05 years in 2014-2019, even though spending still grew 3.8 percent a year. During the pandemic yaers, 2020-2022,
+life expectancy fell 1.35 years while spending grew faster than in any period since 2007. This suggests that continued increases
+in spending did not bring continued gains in life expectancy.
 
 
 ```{python}
-# | label: tbl-us-spend
+# | label: fig-us-spend
 # | tbl-cap: "United States: health spending per person, 2000 to 2022"
 
 import matplotlib.pyplot as plt
@@ -219,15 +240,19 @@ us = duckdb.sql("""
 """
 ).df()
 
-fix, ax = plt.subplots(figsize=(7, 3.5))
+fig, ax = plt.subplots(figsize=(7, 3.5))
 ax.plot(us["year"], us["health_spend_per_capita_usd"])
 plt.xlabel("Year")
 plt.ylabel("US dollars per person")
 plt.show()
 ```
+This shows that healthcare spending per person in the United States rose steadily every year, from about 4,500 dollars in 2000
+to about 12,600 dollars in 2022, nearly tripling over the period. The largest single increase came in 2020, when spending rose
+by about 10 percent.
+
 
 ```{python}
-# | label: tbl-us-lfe
+# | label: tbl-us-life
 # | tbl-cap: "United States: life expectancy at birth, 2000 to 2022."
 
 fig, ax = plt.subplots(figsize=(7, 3.5))
@@ -236,6 +261,19 @@ plt.xlabel("Year")
 plt.ylabel("Life expectancy (years)")
 plt.show()
 ```
+This shows that life expectancy in the United States followed a very different path. It rose from 76.6 years in 2000 to 78.8 years
+in 2014, then stayed flat through 2019. It dropped by 1.8 years in 2020 and kept falling in 2021. By 2022 it had recovered only to
+77.4 years, below its 2004 level, even though spending per person had roughly doubled since then.
+
+## Summary of US's Findings
+Overall, healthcare spending in the United States nearly tripled between 2020 and 2022,
+while life expectancy rose by less than one year. Gains in life expectancy slowed over time
+and stopped after 2014, even as spending kept growing. The strong correlation before the pandemic
+mostly reflects both measures rising over time, and it weakens sharply once the pandemic years are 
+included or annual changes are examined. These findings sugest that, in the United States, higher
+healthcare spending has not translated into longer lives, and that other factors play a large role
+in life expectancy.
+
 
 
 # | label: tbl-canada-periods
