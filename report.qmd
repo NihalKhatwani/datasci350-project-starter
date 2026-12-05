@@ -180,23 +180,7 @@ duckdb.sql(
 ```
 
 # Results
-## United States: Relationship Between Healthcare Spending and Life Expectancy
-Over the full 2000 to 2022 period, the relationship between healthcare
-spending and life expectancy in the United States is weak, with a
-correlation of 0.24, compared with 0.87 for Canada. Excluding the pandemic
-years raises the correlation to 0.92. This difference reflects the
-influence of 2020 and 2021, when life expectancy fell sharply while
-spending grew faster than in any other year. Year-on-year changes show a
-similar pattern. Across the full period, the correlation between spending
-growth and changes in life expectancy is -0.39, indicating that the years
-with the fastest spending growth were often years in which life
-expectancy declined. Before the pandemic, this correlation was 0.23. The
-high correlation in levels before 2020 therefore reflects both measures
-rising over time rather than spending producing gains in life expectancy.
-Although the United States spends far more per person than Canada or
-Mexico, its life expectancy stopped improving after 2014, which suggests
-that factors beyond healthcare expenditure play a substantial role.
- 
+
 ## The United States
 ```{python}
 # | label: fig-us-periods
@@ -219,9 +203,9 @@ duckdb.sql(
 ).df()
 ```
 
-The period breakdwon shows that healthcare spending in the United States grew in every period, by 2,7 o 6.7 percent a year,
+The period breakdown shows that healthcare spending in the United States grew in every period, by 2.7 o 6.7 percent a year,
 while gains in life expectancy shrank over time. Life expectancy rose 1.35 years in 2001-2007 and 0.75 years in 2008-2013,
-but only 0.05 years in 2014-2019, even though spending still grew 3.8 percent a year. During the pandemic yaers, 2020-2022,
+but only 0.05 years in 2014-2019, even though spending still grew 3.8 percent a year. During the pandemic country_years, 2020-2022,
 life expectancy fell 1.35 years while spending grew faster than in any period since 2007. This suggests that continued increases
 in spending did not bring continued gains in life expectancy.
 
@@ -252,7 +236,7 @@ by about 10 percent.
 
 
 ```{python}
-# | label: tbl-us-life
+# | label: fig-us-life
 # | tbl-cap: "United States: life expectancy at birth, 2000 to 2022."
 
 fig, ax = plt.subplots(figsize=(7, 3.5))
@@ -265,17 +249,35 @@ This shows that life expectancy in the United States followed a very different p
 in 2014, then stayed flat through 2019. It dropped by 1.8 years in 2020 and kept falling in 2021. By 2022 it had recovered only to
 77.4 years, below its 2004 level, even though spending per person had roughly doubled since then.
 
+## United States: Relationship Between Healthcare Spending and Life Expectancy
+Over the full 2000 to 2022 period, the relationship between healthcare
+spending and life expectancy in the United States is weak, with a
+correlation of 0.24, compared with 0.87 for Canada. Excluding the pandemic
+years raises the correlation to 0.92. This difference reflects the
+influence of 2020 and 2021, when life expectancy fell sharply while
+spending grew faster than in any other year. Year-on-year changes show a
+similar pattern. Across the full period, the correlation between spending
+growth and changes in life expectancy is -0.39, indicating that the years
+with the fastest spending growth were often years in which life
+expectancy declined. Before the pandemic, this correlation was 0.23. The
+high correlation in levels before 2020 therefore reflects both measures
+rising over time rather than spending producing gains in life expectancy.
+Although the United States spends far more per person than Canada or
+Mexico, its life expectancy stopped improving after 2014, which suggests
+that factors beyond healthcare expenditure play a substantial role.
+
+
 ## Summary of US's Findings
 Overall, healthcare spending in the United States nearly tripled between 2020 and 2022,
 while life expectancy rose by less than one year. Gains in life expectancy slowed over time
 and stopped after 2014, even as spending kept growing. The strong correlation before the pandemic
 mostly reflects both measures rising over time, and it weakens sharply once the pandemic years are 
-included or annual changes are examined. These findings sugest that, in the United States, higher
+included or annual changes are examined. These findings suggest that, in the United States, higher
 healthcare spending has not translated into longer lives, and that other factors play a large role
 in life expectancy.
 
 
-
+## Canada
 # | label: tbl-canada-periods
 # | tbl-cap: "Canada: spending growth and life expectancy change by period."
 
@@ -391,7 +393,7 @@ expenditure is only one of several factors influencing population health.
 ## Summary of Canada's Findings
 
 Overall, Canada's healthcare spending increased substantially between 
-2000 and 2022, while life expectancy improved at a much slower rate. 
+2020 and 2022, while life expectancy improved at a much slower rate. 
 Although the two variables have a strong positive correlation over the 
 long term, the relationship becomes much weaker when examining annual 
 changes. The pandemic period further demonstrates that increased 
