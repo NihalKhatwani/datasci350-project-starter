@@ -238,7 +238,129 @@ plt.show()
 ```
 
 
+# | label: tbl-canada-periods
+# | tbl-cap: "Canada: spending growth and life expectancy change by period."
 
+duckdb.sql(
+    """
+    SELECT
+        CASE WHEN year <= 2007 THEN '2001-2007'
+             WHEN year <= 2013 THEN '2008-2013'
+             WHEN year <= 2019 THEN '2014-2019'
+             ELSE '2020-2022' END AS period,
+        ROUND(AVG(spend_yoy_pct_change), 1) AS spend_growth_pct_per_year,
+        ROUND(SUM(life_expectancy_yoy_change), 2) AS life_exp_change_years
+    FROM panel
+    WHERE country = 'Canada' AND year > 2000
+    GROUP BY period
+    ORDER BY period
+    """
+).df()
+
+
+```{python}
+# | label: fig-canada-index
+# | fig-cap: "Indexed healthcare spending and life expectancy in Canada, 2000–2022 (2000 = 100)."
+
+canada_index = duckdb.sql("""
+    SELECT
+        year,
+        spend_index_2000,
+        100 * life_expectancy / FIRST_VALUE(life_expectancy)
+            OVER (ORDER BY year) AS life_expectancy_index
+    FROM panel
+    WHERE country = 'Canada'
+    ORDER BY year
+""").df()
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+
+ax.plot(canada_index["year"], canada_index["spend_index_2000"],
+        marker="o", markersize=3, label="Healthcare spending")
+ax.plot(canada_index["year"], canada_index["life_expectancy_index"],
+        marker="o", markersize=3, label="Life expectancy")
+
+ax.set_xlabel("Year")
+ax.set_ylabel("Index (2000 = 100)")
+ax.set_title("Healthcare Spending vs. Life Expectancy in Canada")
+ax.legend()
+ax.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+```
+The indexed comparison shows that healthcare spending in Canada increased 
+substantially faster than life expectancy between 2000 and 2022. While both 
+measures generally increased over the period, spending grew at a much 
+steeper rate. This suggests that increases in healthcare expenditure have 
+not translated into proportional gains in life expectancy.
+
+## Canada: Relationship Between Healthcare Spending and Life Expectancy
+
+Canada's correlation results show a strong positive relationship between 
+healthcare spending per capita and life expectancy over the full 2000–2022 
+period, with a correlation coefficient of 0.87. When the analysis excludes 
+the pandemic years, the correlation increases to 0.95. At first glance, 
+this suggests that higher healthcare expenditure is associated with longer 
+life expectancy. However, examining annual changes reveals a much weaker 
+relationship. The correlation between year-over-year spending growth and 
+changes in life expectancy is only 0.11 across the full period and 0.28 
+before the pandemic. This indicates that although both variables generally 
+increased over the long term, annual increases in healthcare spending did 
+not consistently coincide with improvements in life expectancy. Overall, 
+Canada's results suggest that higher healthcare spending is associated with
+longer life expectancy over time, but increases in spending alone do not 
+necessarily translate into immediate improvements in population health. 
+Other factors beyond healthcare expenditure likely contribute to changes
+in life expectancy.
+
+
+```{python}
+# | label: fig-canada-scatter
+# | fig-cap: "Relationship between healthcare spending per capita and life expectancy in Canada, 2000–2022."
+
+canada = duckdb.sql("""
+    SELECT year, health_spend_per_capita_usd, life_expectancy
+    FROM panel
+    WHERE country = 'Canada'
+    ORDER BY year
+""").df()
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+
+ax.scatter(
+    canada["health_spend_per_capita_usd"],
+    canada["life_expectancy"]
+)
+
+ax.set_xlabel("Healthcare spending per capita (USD)")
+ax.set_ylabel("Life expectancy (years)")
+ax.set_title("Healthcare Spending and Life Expectancy in Canada")
+ax.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+```
+The scatterplot shows a generally positive relationship between healthcare 
+spending per capita and life expectancy in Canada. As spending increases, 
+life expectancy tends to be higher. However, the points do not follow a 
+perfectly consistent pattern, suggesting that higher spending does not 
+always correspond to proportional improvements in life expectancy. The 
+pandemic years also illustrate this limitation, as spending remained high 
+while life expectancy declined. This reinforces the idea that healthcare 
+expenditure is only one of several factors influencing population health.
+
+## Summary of Canada's Findings
+
+Overall, Canada's healthcare spending increased substantially between 
+2000 and 2022, while life expectancy improved at a much slower rate. 
+Although the two variables have a strong positive correlation over the 
+long term, the relationship becomes much weaker when examining annual 
+changes. The pandemic period further demonstrates that increased 
+healthcare expenditure does not necessarily lead to immediate improvements 
+in life expectancy. These findings suggest that healthcare spending is 
+associated with population health, but spending alone cannot explain 
+differences in life expectancy or guarantee better health outcomes.
 
 ::: {.callout-warning}
 ## Demo chunk: delete this section and replace it with your own work
