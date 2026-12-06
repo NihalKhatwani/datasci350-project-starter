@@ -236,11 +236,13 @@ plt.xlabel("Year")
 plt.ylabel("Life expectancy (years)")
 plt.show()
 ```
+
 This shows that life expectancy in the United States followed a very different path. It rose from 76.6 years in 2000 to 78.8 years
 in 2014, then stayed flat through 2019. It dropped by 1.8 years in 2020 and kept falling in 2021. By 2022 it had recovered only to
 77.4 years, below its 2004 level, even though spending per person had roughly doubled since then.
 
 ## United States: Relationship Between Healthcare Spending and Life Expectancy
+
 Over the full 2000 to 2022 period, the relationship between healthcare
 spending and life expectancy in the United States is weak, with a
 correlation of 0.24, compared with 0.87 for Canada. Excluding the pandemic
@@ -260,12 +262,7 @@ that factors beyond healthcare expenditure play a substantial role.
 
 ## Summary of the United States' Findings
 Overall, healthcare spending in the United States nearly tripled between 2000 and 2022,
-while life expectancy rose by less than one year. Gains in life expectancy slowed over time
-and stopped after 2014, even as spending kept growing. The strong correlation before the pandemic
-mostly reflects both measures rising over time, and it weakens sharply once the pandemic years are 
-included or annual changes are examined. These findings suggest that, in the United States, higher
-healthcare spending has not translated into longer lives, and that other factors play a large role
-in life expectancy.
+while life expectancy rose by less than one year. Gains in life expectancy slowed over time and stopped after 2014, even as spending kept growing. The strong correlation before the pandemic mostly reflects both measures rising over time, and it weakens sharply once the pandemic years are included or annual changes are examined. These findings suggest that, in the United States, higher healthcare spending has not translated into longer lives, and that other factors play a large role in life expectancy.
 
 
 ## Canada
@@ -509,15 +506,6 @@ Overall, healthcare spending per person in Mexico more than doubled between 2000
 
 # Limitations
 
-Be honest about what your data and your method cannot tell you.
-
-Useful things to write about:
-
-- Country-years with no measurement, and what dropping them does to your
-  comparison.
-- Indicators that measure something narrower than their name suggests.
-- Correlations you cannot read as causal, and why.
-
 Our panel has no missing country-years. All three indicators are reported
 for every country from 2000 to 2022, so nothing had to be dropped and each
 country is compared over the same window. The window itself is the
@@ -553,9 +541,6 @@ the same time. Finally, a comparison of three countries rests on three
 points. It can describe these neighbours, but not support a general rule.
 
 # Conclusion
-
-Answer the question you asked at the top. Say what you found, and say
-what you would need in order to go further.
 
 Higher healthcare expenditure does not correspond to higher life
 expectancy in any simple way across these three countries. Between
