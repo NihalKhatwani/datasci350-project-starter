@@ -53,8 +53,13 @@ account.
 
 # Data
 
-The data were collected from the World Bank Indicators API using `scripts/pull_data.py`, which called the API once and saved the response to `data/raw/`. This report reads that saved copy and never calls the API itself.
+The data were collected from the World Bank Indicators API for the United States, Canada, and Mexico from 2000 to 2022. Three indicators were selected:
 
+- Life expectancy at birth (SP.DYN.LE00.IN)
+- Healthcare expenditure per capita in current US dollars (SH.XPD.CHEX.PC.CD)
+- Healthcare expenditure as a percentage of GDP (SH.XPD.CHEX.GD.ZS)
+
+Data were retrieved using Python's requests library and converted into tidy tables using pandas. Three scripts, `scripts/pull_data.py`, `scripts/pull_healthcare.py`, and `scripts/pull_healthcare_gdp.py`, were adapted from the starter repository. Each script saved the original JSON response and a tidy CSV file in `data/raw/`. Each indicator contained 69 observations across the three countries and 23 years. The report uses the saved data without making additional API requests.
 The script `scripts/process_data.py` then uses DuckDB to stack the three saved indicator files, check them, and pivot them into one panel with a row per country and year. It stops with an error if a country-year is duplicated or missing, so the panel the report reads is complete by construction. The chunk below confirms the coverage.
 
 ```{python}
@@ -578,9 +583,7 @@ Every group member must be able to explain any part of this submission.
 Say who did what. One or two sentences per person is enough.
 
 - Ann Sun: completed the Mexico analysis, including the period table, indexed spending and life expectancy figure, scatterplot, correlation interpretation, and summary of Mexico’s findings.
-- Stanley Yoo: wrote the scripts that pull life expectancy and health
-  expenditure from the World Bank API and saved the snapshot in
-  `data/raw/`.
+- Stanley Yoo: adapted the starter Python scripts to collect life expectancy and healthcare expenditure data from the World Bank API, saved the raw JSON and tidy CSV files, verified the number of observations, and documented the data collection and reproducibility workflow.
 - Grace Chen: (to be filled in)
 - Ashley Yu: wrote the United States analysis, including the SQL query for
 the period table, the spending and life expectancy figures, and the interpretation,
