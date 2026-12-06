@@ -576,6 +576,9 @@ processing script, the SQL summary queries, the Dockerfile processing
 step, and the Limitations and Conclusion sections. Nihal reviewed, ran
 and edited this work before committing it.
 
+Ashley used Claude to help draft and debug code for the United States analysis, 
+and edit the wording of the US interpretation.
+
 Every group member must be able to explain any part of this submission.
 
 # Contribution statement
