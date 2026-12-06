@@ -518,10 +518,62 @@ Useful things to write about:
 - Indicators that measure something narrower than their name suggests.
 - Correlations you cannot read as causal, and why.
 
+Our panel has no missing country-years. All three indicators are reported
+for every country from 2000 to 2022, so nothing had to be dropped and each
+country is compared over the same window. The window itself is the
+constraint: health expenditure data are published with a lag, so the
+series stops in 2022. That cuts off most of the recovery from the
+pandemic. Mexico's life expectancy rose by 4.2 years in 2022 alone, and we
+cannot tell whether any of the three countries returned to its earlier
+trend.
+
+The spending indicator is narrower than its name suggests. It is measured
+in current US dollars at market exchange rates, so it is not adjusted for
+inflation or for price differences between countries, and part of its
+movement reflects currencies rather than health care. Mexico's spending
+fell from 610 to 490 dollars per person between 2014 and 2016, while its
+share of GDP barely moved (5.35% to 5.38%). That points to the fall of the
+peso, not a cut in care, and the decline in Mexico's 2014–2019 period
+should be read that way. The figure also says nothing about what the money
+buys: prices for drugs, doctors and hospital stays are far higher in the
+United States, so more spending there does not mean proportionally more
+care. Life expectancy at birth, for its part, summarises death rates in a
+single year and is partly a modelled estimate, which smooths the small
+year-to-year changes our second correlation relies on.
+
+None of our correlations can be read as causal. Spending and life
+expectancy both rise with national income and with time, which is why the
+correlations in levels are high (0.84 to 0.95 before 2020) and fall
+sharply in yearly changes. The relationship could also run the other way,
+since longer-lived populations are older and need more care. Much of what
+drives life expectancy, such as diet, drug overdoses, road deaths and
+access to insurance, sits outside the health budget. The pandemic is the
+clearest third factor: it pushed spending up and life expectancy down at
+the same time. Finally, a comparison of three countries rests on three
+points. It can describe these neighbours, but not support a general rule.
+
 # Conclusion
 
 Answer the question you asked at the top. Say what you found, and say
 what you would need in order to go further.
+
+Higher healthcare expenditure does not correspond to higher life
+expectancy in any simple way across these three countries. Between
+countries the ranking only half holds. Mexico spends the least and has the
+lowest life expectancy, but in 2022 the United States spent about twice as
+much per person as Canada (12,586 against 6,252 dollars) and lived 3.7
+years less (77.4 against 81.1). Within each country, both measures rose
+together until 2019, but that link is mostly a shared trend: it weakens in
+yearly changes, and the pandemic broke it: life expectancy fell in all
+three countries while spending grew faster than before. The United States
+shows the starkest diminishing returns, with spending still rising after
+2014 while life expectancy stalled. Spending may matter, but how it is
+used and what happens outside the health system matter at least as much.
+
+To go further we would need spending in constant, purchasing-power
+adjusted dollars; data beyond 2022; more countries, such as the rest of
+the OECD; and measures of income, risk factors and insurance coverage, so
+that the role of spending could be separated from theirs.
 
 # Use of AI
 
