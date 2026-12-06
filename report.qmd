@@ -579,6 +579,8 @@ and edited this work before committing it.
 Ashley used Claude to help draft and debug code for the United States analysis, 
 and edit the wording of the US interpretation.
 
+Grace used ChatGPT to help create and debug the scatterplot for the Canada analysis and refine the wording of the interpretation.
+
 Every group member must be able to explain any part of this submission.
 
 # Contribution statement
@@ -587,7 +589,7 @@ Say who did what. One or two sentences per person is enough.
 
 - Ann Sun: completed the Mexico analysis, including the period table, indexed spending and life expectancy figure, scatterplot, correlation interpretation, and summary of Mexico’s findings.
 - Stanley Yoo: adapted the starter Python scripts to collect life expectancy and healthcare expenditure data from the World Bank API, saved the raw JSON and tidy CSV files, verified the number of observations, and documented the data collection and reproducibility workflow.
-- Grace Chen: (to be filled in)
+- Grace Chen: completed the Canada analysis, including the indexed spending visualization, scatterplot creation and interpretation, and analysis of the relationship between healthcare spending and life expectancy.
 - Ashley Yu: wrote the United States analysis, including the SQL query for
 the period table, the spending and life expectancy figures, and the interpretation,
 correlation discussion and summary of the US.
