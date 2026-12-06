@@ -581,6 +581,11 @@ Our group used ChatGPT to help draft and debug code for the Mexico analysis,
 check the interpretation of results, and improve the clarity of the written 
 explanations.
 
+The group used Claude Code (Anthropic) to draft the DuckDB
+processing script, the SQL summary queries, the Dockerfile processing
+step, and the Limitations and Conclusion sections. We reviewed, ran
+and edited this work before committing it.
+
 Every group member must be able to explain any part of this submission.
 
 # Contribution statement
