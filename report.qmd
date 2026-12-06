@@ -35,7 +35,7 @@ Aim for 1,500 to 2,500 words, not counting code.
 # Research question
 
 Does higher healthcare expenditure correspond to higher life expectancy
-across the United States, Mexico and Canada from 2000 to 2023?
+across the United States, Mexico and Canada from 2000 to 2022?
 
 The three countries share a continent and a trade area, but they spend
 very different amounts on health. The United States spends more per
@@ -53,21 +53,9 @@ account.
 
 # Data
 
-Describe your data. Answer these questions.
+The data were collected from the World Bank Indicators API using `scripts/pull_data.py`, which called the API once and saved the response to `data/raw/`. This report reads that saved copy and never calls the API itself.
 
-- Which API did you use, and which indicator or endpoint?
-- Which countries, years, or units does your sample cover?
-- How many rows do you have, and how many values are missing?
-
-Say how the data reached this report. The script in `scripts/pull_data.py`
-called the API once and saved the response to `data/raw/`. This report
-reads that saved copy. It never calls the API itself.
-
-The script `scripts/process_data.py` then uses DuckDB to stack the three
-saved indicator files, check them, and pivot them into one panel with a
-row per country and year. It stops with an error if a country-year is
-duplicated or missing, so the panel the report reads is complete by
-construction. The chunk below confirms the coverage.
+The script `scripts/process_data.py` then uses DuckDB to stack the three saved indicator files, check them, and pivot them into one panel with a row per country and year. It stops with an error if a country-year is duplicated or missing, so the panel the report reads is complete by construction. The chunk below confirms the coverage.
 
 ```{python}
 # | label: tbl-coverage
@@ -407,47 +395,67 @@ in life expectancy. These findings suggest that healthcare spending is
 associated with population health, but spending alone cannot explain 
 differences in life expectancy or guarantee better health outcomes.
 
-::: {.callout-warning}
-## Demo chunk: delete this section and replace it with your own work
-
-Everything between here and the end of this section is example code. It
-exists so that you can build the container and see something render on
-day one. Remove it once your own analysis works.
-:::
-
-The chunk below reads the saved snapshot in `data/raw/`, not the live
-API, and draws one line chart.
+## Mexico
 
 ```{python}
-# | label: fig-demo
-# | fig-cap: "Life expectancy at birth, 2000 to 2023. Source: World Bank."
+# | label: tbl-mexico-periods
+# | tbl-cap: "Mexico: spending growth and life expectancy change by period."
 
-import duckdb
-import matplotlib.pyplot as plt
-
-# Read the saved snapshot. DuckDB runs SQL straight over the CSV file,
-# and .df() hands the result back as a pandas DataFrame. The file is
-# committed to the repository, so this line works on any machine, with
-# or without an internet connection. If you changed OUTPUT_NAME in
-# scripts/pull_data.py, change the file name here as well.
-data = duckdb.sql(
-    "SELECT country, year, value "
-    "FROM 'data/raw/life_expectancy.csv' "
-    "ORDER BY country, year"
+duckdb.sql(
+    """
+    SELECT
+        CASE WHEN year <= 2007 THEN '2001-2007'
+             WHEN year <= 2013 THEN '2008-2013'
+             WHEN year <= 2019 THEN '2014-2019'
+             ELSE '2020-2022' END AS period,
+        ROUND(AVG(spend_yoy_pct_change), 1) AS spend_growth_pct_per_year,
+        ROUND(SUM(life_expectancy_yoy_change), 2) AS life_exp_change_years
+    FROM panel
+    WHERE country = 'Mexico' AND year > 2000
+    GROUP BY period
+    ORDER BY period
+    """
 ).df()
+```
 
-print(f"Loaded {len(data)} rows covering {data['country'].nunique()} countries.")
+The period breakdown shows that healthcare spending and life expectancy in Mexico did not always move together. From 2001 to 2007, healthcare spending grew by about 8.3% per year while life expectancy increased by 1.23 years. From 2008 to 2013, spending growth slowed to about 2.2% per year and life expectancy increased by 0.49 years. Between 2014 and 2019, average spending actually declined by about 1.9% per year, while life expectancy still increased slightly by 0.24 years. During 2020 to 2022, spending grew by about 6.0% per year, but life expectancy remained 0.56 years lower overall. This suggests that changes in healthcare spending alone do not explain changes in life expectancy.
 
-# Draw one line per country. groupby splits the table into one smaller
-# table per country, and the loop draws each of them in turn.
-fig, ax = plt.subplots(figsize=(7, 4))
+```{python}
+# | label: fig-mexico-index
+# | fig-cap: "Indexed healthcare spending and life expectancy in Mexico, 2000–2022 (2000 = 100)."
 
-for country, subset in data.groupby("country"):
-    ax.plot(subset["year"], subset["value"], marker="o", markersize=3, label=country)
+mexico_index = duckdb.sql("""
+    SELECT
+        year,
+        spend_index_2000,
+        100 * life_expectancy / FIRST_VALUE(life_expectancy)
+            OVER (ORDER BY year) AS life_expectancy_index
+    FROM panel
+    WHERE country = 'Mexico'
+    ORDER BY year
+""").df()
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+
+ax.plot(
+    mexico_index["year"],
+    mexico_index["spend_index_2000"],
+    marker="o",
+    markersize=3,
+    label="Healthcare spending"
+)
+
+ax.plot(
+    mexico_index["year"],
+    mexico_index["life_expectancy_index"],
+    marker="o",
+    markersize=3,
+    label="Life expectancy"
+)
 
 ax.set_xlabel("Year")
-ax.set_ylabel("Life expectancy at birth (years)")
-ax.set_title("Life expectancy, 2000 to 2023")
+ax.set_ylabel("Index (2000 = 100)")
+ax.set_title("Healthcare Spending vs. Life Expectancy in Mexico")
 ax.legend()
 ax.grid(alpha=0.3)
 
@@ -455,12 +463,49 @@ plt.tight_layout()
 plt.show()
 ```
 
-A short paragraph should follow every figure, saying what the reader
-should take from it. @fig-demo shows life expectancy higher in 2023 than
-in 2000 in all four countries. It fell in 2020 and 2021 in Brazil, India
-and the United States, but not in Nigeria.
+The indexed comparison shows that healthcare spending in Mexico increased much faster than life expectancy between 2000 and 2022. Healthcare spending per person more than doubled over the period, while life expectancy increased only slightly overall. The two measures also followed different patterns during several periods, particularly during the COVID-19 pandemic. This suggests that higher healthcare expenditure was not accompanied by proportional improvements in life expectancy.
 
-Your report needs at least two visualisations. Add the second one here.
+## Mexico: Relationship Between Healthcare Spending and Life Expectancy
+
+Mexico's correlation results show only a weak positive relationship between healthcare spending per capita and life expectancy over the full 2000-2022 period, with a correlation coefficient of about 0.15. When the pandemic years are excluded, however, the correlation rises to about 0.84. This difference reflects the sharp decline in life expectancy during 2020 and 2021 while healthcare spending remained relatively high.
+
+The relationship also changes when examining year-over-year changes rather than overall levels. Across the full period, the correlation between annual spending growth and changes in life expectancy is about 0.22. Before the pandemic, this correlation is stronger at about 0.60. These results suggest that healthcare spending and life expectancy generally moved in the same direction before 2020, but the relationship was not consistent across the entire period. Other economic, social, and public health factors likely influenced changes in life expectancy.
+
+```{python}
+# | label: fig-mexico-scatter
+# | fig-cap: "Relationship between healthcare spending per capita and life expectancy in Mexico, 2000–2022."
+
+mexico = duckdb.sql("""
+    SELECT
+        year,
+        health_spend_per_capita_usd,
+        life_expectancy
+    FROM panel
+    WHERE country = 'Mexico'
+    ORDER BY year
+""").df()
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+
+ax.scatter(
+    mexico["health_spend_per_capita_usd"],
+    mexico["life_expectancy"]
+)
+
+ax.set_xlabel("Healthcare spending per capita (USD)")
+ax.set_ylabel("Life expectancy (years)")
+ax.set_title("Healthcare Spending and Life Expectancy in Mexico")
+ax.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+```
+
+The scatterplot shows a generally positive relationship between healthcare spending per capita and life expectancy in Mexico before the pandemic, but the pattern is not consistent across all years. Higher spending levels are often associated with higher life expectancy, but the pandemic years stand out because life expectancy fell sharply even though healthcare spending remained relatively high.
+
+## Summary of Mexico's Findings
+
+Overall, healthcare spending per person in Mexico more than doubled between 2000 and 2022, while life expectancy increased by about 1.4 years. The relationship between the two measures appears relatively strong before the pandemic but becomes much weaker when 2020 through 2022 are included. Annual changes also show that increases in spending do not consistently correspond to increases in life expectancy. Mexico's results therefore support the broader finding that healthcare spending is associated with life expectancy, but spending alone does not determine population health outcomes.
 
 # Limitations
 
@@ -480,9 +525,9 @@ what you would need in order to go further.
 
 # Use of AI
 
-State how your group used AI tools. Name each tool. Say which parts of
-the work it touched, for example drafting code, debugging an error, or
-editing prose.
+Our group used ChatGPT to help draft and debug code for the Mexico analysis, 
+check the interpretation of results, and improve the clarity of the written 
+explanations.
 
 Every group member must be able to explain any part of this submission.
 
@@ -490,7 +535,7 @@ Every group member must be able to explain any part of this submission.
 
 Say who did what. One or two sentences per person is enough.
 
-- Ann Sun: (to be filled in)
+- Ann Sun: completed the Mexico analysis, including the period table, indexed spending and life expectancy figure, scatterplot, correlation interpretation, and summary of Mexico’s findings.
 - Stanley Yoo: wrote the scripts that pull life expectancy and health
   expenditure from the World Bank API and saved the snapshot in
   `data/raw/`.
