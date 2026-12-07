@@ -567,7 +567,7 @@ that the role of spending could be separated from theirs.
 
 # Use of AI
 
-Our group used ChatGPT to help draft and debug code for the Mexico analysis, 
+Ann used ChatGPT to help draft and debug code for the Mexico analysis, 
 check the interpretation of results, and improve the clarity of the written 
 explanations.
 
