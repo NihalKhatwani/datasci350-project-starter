@@ -581,11 +581,7 @@ and edit the wording of the US interpretation.
 
 Grace used ChatGPT to help create and debug the scatterplot for the Canada analysis and refine the wording of the interpretation.
 
-Every group member must be able to explain any part of this submission.
-
 # Contribution statement
-
-Say who did what. One or two sentences per person is enough.
 
 - Ann Sun: completed the Mexico analysis, including the period table, indexed spending and life expectancy figure, scatterplot, correlation interpretation, and summary of Mexico’s findings.
 - Stanley Yoo: adapted the starter Python scripts to collect life expectancy and healthcare expenditure data from the World Bank API, saved the raw JSON and tidy CSV files, verified the number of observations, and documented the data collection and reproducibility workflow.
@@ -593,6 +589,4 @@ Say who did what. One or two sentences per person is enough.
 - Ashley Yu: wrote the United States analysis, including the SQL query for
 the period table, the spending and life expectancy figures, and the interpretation,
 correlation discussion and summary of the US.
-- Nihal Khatwani: wrote the DuckDB processing script that checks and
-  joins the snapshot into the analysis panel, and the SQL queries behind
-  the summary tables.
+- Nihal Khatwani: wrote the DuckDB processing script that checks and joins the snapshot into the analysis panel, and the SQL queries behind the summary tables, and drafted the Limitations and Conclusion sections.
