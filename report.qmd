@@ -581,6 +581,8 @@ and edit the wording of the US interpretation.
 
 Grace used ChatGPT to help create and debug the scatterplot for the Canada analysis and refine the wording of the interpretation.
 
+Stanley used ChatGPT for debugging terminal commands, Python environment setup, and package installation. ChatGPT assisted with identifying World Bank indicator codes andadapting the starter Python scripts. All commands and scripts were executed locally, and the collected datasets and rendered Quarto report were verified.
+
 # Contribution statement
 
 - Ann Sun: completed the Mexico analysis, including the period table, indexed spending and life expectancy figure, scatterplot, correlation interpretation, and summary of Mexico’s findings.
