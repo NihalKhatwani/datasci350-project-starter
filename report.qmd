@@ -20,18 +20,6 @@ execute:
   warning: false
 ---
 
-<!--
-How to use this file.
-
-Replace every section below with your own work. Keep the section
-headings, because they match the grading rubric.
-
-"echo: true" in the header above shows your code in the rendered
-report. The rubric asks for visible code, so leave that setting alone.
-
-Aim for 1,500 to 2,500 words, not counting code.
--->
-
 # Research question
 
 Does higher healthcare expenditure correspond to higher life expectancy
@@ -60,6 +48,7 @@ The data were collected from the World Bank Indicators API for the United States
 - Healthcare expenditure as a percentage of GDP (SH.XPD.CHEX.GD.ZS)
 
 Data were retrieved using Python's requests library and converted into tidy tables using pandas. Three scripts, `scripts/pull_data.py`, `scripts/pull_healthcare.py`, and `scripts/pull_healthcare_gdp.py`, were adapted from the starter repository. Each script saved the original JSON response and a tidy CSV file in `data/raw/`. Each indicator contained 69 observations across the three countries and 23 years. The report uses the saved data without making additional API requests.
+
 The script `scripts/process_data.py` then uses DuckDB to stack the three saved indicator files, check them, and pivot them into one panel with a row per country and year. It stops with an error if a country-year is duplicated or missing, so the panel the report reads is complete by construction. The chunk below confirms the coverage.
 
 ```{python}
@@ -188,7 +177,7 @@ duckdb.sql(
              WHEN year <= 2019 THEN '2014-2019'
              ELSE '2020-2022' END AS period,
         ROUND(AVG(spend_yoy_pct_change), 1) AS spend_growth_pct_per_year,
-        ROUND(SUM(life_expectancy_yoy_change), 2) AS life_exp_change_years_per_year
+        ROUND(SUM(life_expectancy_yoy_change), 2) AS life_exp_change_years
     FROM panel
     WHERE country = 'United States' AND year > 2000
     GROUP BY period
@@ -253,7 +242,8 @@ spending and life expectancy in the United States is weak, with a
 correlation of 0.24, compared with 0.87 for Canada. Excluding the pandemic
 years raises the correlation to 0.92. This difference reflects the
 influence of 2020 and 2021, when life expectancy fell sharply while
-spending grew faster than in any other year. Year-on-year changes show a
+spending kept rising, by 10.4 percent in 2020 alone, its fastest growth
+of the period. Year-on-year changes show a
 similar pattern. Across the full period, the correlation between spending
 growth and changes in life expectancy is -0.39, indicating that the years
 with the fastest spending growth were often years in which life
@@ -581,7 +571,7 @@ and edit the wording of the US interpretation.
 
 Grace used ChatGPT to help create and debug the scatterplot for the Canada analysis and refine the wording of the interpretation.
 
-Stanley used ChatGPT for debugging terminal commands, Python environment setup, and package installation. ChatGPT assisted with identifying World Bank indicator codes andadapting the starter Python scripts. All commands and scripts were executed locally, and the collected datasets and rendered Quarto report were verified.
+Stanley used ChatGPT for debugging terminal commands, Python environment setup, and package installation. ChatGPT assisted with identifying World Bank indicator codes and adapting the starter Python scripts. All commands and scripts were executed locally, and the collected datasets and rendered Quarto report were verified.
 
 # Contribution statement
 

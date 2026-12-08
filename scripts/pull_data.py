@@ -32,14 +32,14 @@ import requests
 INDICATOR = "SP.DYN.LE00.IN"
 
 # The countries you want, as ISO three-letter codes, joined by ";".
-# BRA is Brazil, IND is India, NGA is Nigeria, USA is the United States.
+# CAN is Canada, MEX is Mexico, USA is the United States.
 COUNTRIES = "USA;CAN;MEX"
 
 # The years to cover, written as "first:last".
 YEARS = "2000:2022"
 
 # A short, readable name for the output files. If you change it, change
-# the file name in report.qmd as well.
+# the file name in scripts/process_data.py as well.
 OUTPUT_NAME = "life_expectancy"
 
 # ---------------------------------------------------------------------

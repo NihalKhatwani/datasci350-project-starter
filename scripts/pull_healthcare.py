@@ -2,7 +2,7 @@
 
 Run this script once, from the top folder of the repository:
 
-    python scripts/pull_data.py
+    python scripts/pull_healthcare.py
 
 It writes two files into data/raw/:
 
@@ -27,19 +27,20 @@ import requests
 # CONFIGURATION: change these four settings for your own project
 # ---------------------------------------------------------------------
 
-# The World Bank indicator code. This one is life expectancy at birth.
+# The World Bank indicator code. This one is current health
+# expenditure per person, in current US dollars.
 # Browse the codes at https://data.worldbank.org/indicator
 INDICATOR = "SH.XPD.CHEX.PC.CD"
 
 # The countries you want, as ISO three-letter codes, joined by ";".
-# BRA is Brazil, IND is India, NGA is Nigeria, USA is the United States.
+# CAN is Canada, MEX is Mexico, USA is the United States.
 COUNTRIES = "USA;CAN;MEX"
 
 # The years to cover, written as "first:last".
 YEARS = "2000:2022"
 
 # A short, readable name for the output files. If you change it, change
-# the file name in report.qmd as well.
+# the file name in scripts/process_data.py as well.
 OUTPUT_NAME = "healthcare_per_capita"
 
 # ---------------------------------------------------------------------
